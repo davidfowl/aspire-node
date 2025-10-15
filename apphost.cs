@@ -7,8 +7,6 @@
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddCertificateAuthorityCollection("bundle");
-
 var pg = builder.AddPostgres("pg").AddDatabase("todos");
 var cache = builder.AddRedis("cache");
 
@@ -25,3 +23,4 @@ builder.AddYarp("web")
     .WithConfiguration(c => c.AddRoute("/api/{**catch-all}", api));
 
 builder.Build().Run();
+
